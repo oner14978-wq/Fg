@@ -20,444 +20,171 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Criar o projeto Android (GitMobile)
+      - name: Criar o projeto Android
         run: |
-          cat > "settings.gradle.kts" <<'GITMOBILE_EOF'
-          pluginManagement {
-              repositories {
-                  google()
-                  mavenCentral()
-                  gradlePluginPortal()
-              }
-          }
-          dependencyResolutionManagement {
-              repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
-              repositories {
-                  google()
-                  mavenCentral()
-              }
-          }
-          rootProject.name = "GitMobile"
-          include(":app")
-          GITMOBILE_EOF
-          cat > "build.gradle.kts" <<'GITMOBILE_EOF'
-          plugins {
-              id("com.android.application") version "8.5.2" apply false
-              id("org.jetbrains.kotlin.android") version "1.9.24" apply false
-          }
-          GITMOBILE_EOF
-          cat > "gradle.properties" <<'GITMOBILE_EOF'
-          org.gradle.jvmargs=-Xmx2g -Dfile.encoding=UTF-8
-          android.useAndroidX=true
-          kotlin.code.style=official
-          GITMOBILE_EOF
-          mkdir -p "app"
-          cat > "app/build.gradle.kts" <<'GITMOBILE_EOF'
-          plugins {
-              id("com.android.application")
-              id("org.jetbrains.kotlin.android")
-          }
+          base64 -d <<'B64' | tar xz
+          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
+          vzoysHpWz+pZPatn9aye//jzN5AwGyoAoAAA
+          B64
 
-          android {
-              namespace = "app.gitmobile"
-              compileSdk = 34
+      - name: Compilar o APK (debug)
+        run: gradle assembleDebug --stacktrace
 
-              defaultConfig {
-                  applicationId = "app.gitmobile"
-                  minSdk = 26
-                  targetSdk = 34
-                  versionCode = 1
-                  versionName = "0.1.0"
-              }
-
-              buildTypes {
-                  release {
-                      isMinifyEnabled = false
-                  }
-              }
-
-              compileOptions {
-                  sourceCompatibility = JavaVersion.VERSION_17
-                  targetCompatibility = JavaVersion.VERSION_17
-                  isCoreLibraryDesugaringEnabled = true
-              }
-              kotlinOptions {
-                  jvmTarget = "17"
-              }
-              buildFeatures {
-                  compose = true
-              }
-              composeOptions {
-                  kotlinCompilerExtensionVersion = "1.5.14"
-              }
-              packaging {
-                  resources {
-                      excludes += setOf(
-                          "META-INF/DEPENDENCIES",
-                          "META-INF/LICENSE*",
-                          "META-INF/NOTICE*",
-                          "META-INF/INDEX.LIST",
-                          "META-INF/*.SF",
-                          "META-INF/*.DSA",
-                          "META-INF/*.RSA",
-                          "META-INF/versions/**",
-                          "/META-INF/{AL2.0,LGPL2.1}"
-                      )
-                  }
-              }
-          }
-
-          dependencies {
-              coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.0.4")
-
-              implementation("androidx.core:core-ktx:1.13.1")
-              implementation("androidx.activity:activity-compose:1.9.2")
-              implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.6")
-
-              implementation(platform("androidx.compose:compose-bom:2024.10.01"))
-              implementation("androidx.compose.ui:ui")
-              implementation("androidx.compose.foundation:foundation")
-              implementation("androidx.compose.material3:material3")
-
-              implementation("org.eclipse.jgit:org.eclipse.jgit:5.13.3.202401111512-r")
-              implementation("org.slf4j:slf4j-nop:1.7.36")
-
-              implementation("com.squareup.okhttp3:okhttp:4.12.0")
-              implementation("androidx.security:security-crypto:1.1.0-alpha06")
-          }
-          GITMOBILE_EOF
-          mkdir -p "app/src/main"
-          cat > "app/src/main/AndroidManifest.xml" <<'GITMOBILE_EOF'
-          <?xml version="1.0" encoding="utf-8"?>
-          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-
-              <uses-permission android:name="android.permission.INTERNET" />
-
-              <application
-                  android:name=".GitApp"
-                  android:allowBackup="false"
-                  android:label="Git Mobile"
-                  android:theme="@android:style/Theme.Material.Light.NoActionBar"
-                  android:usesCleartextTraffic="false">
-                  <activity
-                      android:name=".MainActivity"
-                      android:exported="true"
-                      android:windowSoftInputMode="adjustResize">
-                      <intent-filter>
-                          <action android:name="android.intent.action.MAIN" />
-                          <category android:name="android.intent.category.LAUNCHER" />
-                      </intent-filter>
-                  </activity>
-              </application>
-          </manifest>
-          GITMOBILE_EOF
-          mkdir -p "app/src/main/java/app/gitmobile"
-          cat > "app/src/main/java/app/gitmobile/GitApp.kt" <<'GITMOBILE_EOF'
-          package app.gitmobile
-
-          import android.app.Application
-
-          class GitApp : Application() {
-              override fun onCreate() {
-                  super.onCreate()
-                  // JGit precisa de um "home" válido para ler/gravar configurações no Android
-                  System.setProperty("user.home", filesDir.absolutePath)
-                  System.setProperty("java.io.tmpdir", cacheDir.absolutePath)
-              }
-          }
-          GITMOBILE_EOF
-          mkdir -p "app/src/main/java/app/gitmobile"
-          cat > "app/src/main/java/app/gitmobile/MainActivity.kt" <<'GITMOBILE_EOF'
-          package app.gitmobile
-
-          import android.os.Bundle
-          import androidx.activity.ComponentActivity
-          import androidx.activity.compose.setContent
-          import androidx.activity.viewModels
-          import app.gitmobile.ui.App
-          import app.gitmobile.ui.AppViewModel
-
-          class MainActivity : ComponentActivity() {
-              private val vm: AppViewModel by viewModels()
-
-              override fun onCreate(savedInstanceState: Bundle?) {
-                  super.onCreate(savedInstanceState)
-                  setContent { App(vm) }
-              }
-          }
-          GITMOBILE_EOF
-          mkdir -p "app/src/main/java/app/gitmobile/data"
-          cat > "app/src/main/java/app/gitmobile/data/TokenStore.kt" <<'GITMOBILE_EOF'
-          package app.gitmobile.data
-
-          import android.content.Context
-          import androidx.security.crypto.EncryptedSharedPreferences
-          import androidx.security.crypto.MasterKey
-
-          /** Guarda o token de acesso pessoal criptografado (Android Keystore). */
-          class TokenStore(context: Context) {
-              private val prefs = EncryptedSharedPreferences.create(
-                  context,
-                  "secure_prefs",
-                  MasterKey.Builder(context).setKeyScheme(MasterKey.KeyScheme.AES256_GCM).build(),
-                  EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
-                  EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
-              )
-
-              fun get(): String? = prefs.getString("token", null)
-              fun set(token: String) { prefs.edit().putString("token", token).apply() }
-              fun clear() { prefs.edit().remove("token").apply() }
-          }
-          GITMOBILE_EOF
-          mkdir -p "app/src/main/java/app/gitmobile/data"
-          cat > "app/src/main/java/app/gitmobile/data/GitHubApi.kt" <<'GITMOBILE_EOF'
-          package app.gitmobile.data
-
-          import okhttp3.OkHttpClient
-          import okhttp3.Request
-          import org.json.JSONArray
-          import org.json.JSONObject
-
-          data class GhRepo(
-              val name: String,
-              val fullName: String,
-              val cloneUrl: String,
-              val isPrivate: Boolean,
-              val description: String?
-          )
-
-          class GitHubApi(private val token: String) {
-              private val client = OkHttpClient()
-
-              private fun get(url: String): String {
-                  val req = Request.Builder()
-                      .url(url)
-                      .header("Authorization", "Bearer $token")
-                      .header("Accept", "application/vnd.github+json")
-                      .build()
-                  client.newCall(req).execute().use { r ->
-                      if (!r.isSuccessful) error("GitHub respondeu ${r.code}. Confira o token e as permissões.")
-                      return r.body?.string() ?: ""
-                  }
-              }
-
-              fun login(): String = JSONObject(get("https://api.github.com/user")).getString("login")
-
-              fun repos(): List<GhRepo> {
-                  val out = mutableListOf<GhRepo>()
-                  var page = 1
-                  while (true) {
-                      val arr = JSONArray(get("https://api.github.com/user/repos?per_page=100&sort=updated&page=$page"))
-                      for (i in 0 until arr.length()) {
-                          val o = arr.getJSONObject(i)
-                          out += GhRepo(
-                              name = o.getString("name"),
-                              fullName = o.getString("full_name"),
-                              cloneUrl = o.getString("clone_url"),
-                              isPrivate = o.getBoolean("private"),
-                              description = if (o.isNull("description")) null else o.getString("description")
-                          )
-                      }
-                      if (arr.length() < 100) break
-                      page++
-                  }
-                  return out
-              }
-          }
-          GITMOBILE_EOF
-          mkdir -p "app/src/main/java/app/gitmobile/data"
-          cat > "app/src/main/java/app/gitmobile/data/GitService.kt" <<'GITMOBILE_EOF'
-          package app.gitmobile.data
-
-          import org.eclipse.jgit.api.Git
-          import org.eclipse.jgit.api.errors.NoHeadException
-          import org.eclipse.jgit.diff.DiffFormatter
-          import org.eclipse.jgit.lib.PersonIdent
-          import org.eclipse.jgit.revwalk.RevWalk
-          import org.eclipse.jgit.transport.RemoteRefUpdate
-          import org.eclipse.jgit.transport.UsernamePasswordCredentialsProvider
-          import org.eclipse.jgit.treewalk.CanonicalTreeParser
-          import org.eclipse.jgit.treewalk.EmptyTreeIterator
-          import org.eclipse.jgit.treewalk.FileTreeIterator
-          import org.eclipse.jgit.treewalk.filter.PathFilter
-          import java.io.ByteArrayOutputStream
-          import java.io.File
-
-          enum class ChangeKind { ADDED, MODIFIED, DELETED }
-          data class FileChange(val path: String, val kind: ChangeKind)
-          data class CommitInfo(val id: String, val shortId: String, val message: String, val author: String, val timeMillis: Long)
-          data class BranchInfo(val name: String, val current: Boolean)
-
-          /** Todas as funções são bloqueantes: chame fora da thread principal. */
-          class GitService {
-              private fun creds(token: String) = UsernamePasswordCredentialsProvider("x-access-token", token)
-              private fun open(dir: File): Git = Git.open(dir)
-
-              fun clone(url: String, dir: File, token: String) {
-                  Git.cloneRepository()
-                      .setURI(url)
-                      .setDirectory(dir)
-                      .setCredentialsProvider(creds(token))
-                      .call()
-                      .close()
-              }
-
-              fun status(dir: File): List<FileChange> = open(dir).use { git ->
-                  val s = git.status().call()
-                  val map = sortedMapOf<String, ChangeKind>()
-                  s.untracked.forEach { map[it] = ChangeKind.ADDED }
-                  s.added.forEach { map[it] = ChangeKind.ADDED }
-                  s.modified.forEach { map[it] = ChangeKind.MODIFIED }
-                  s.changed.forEach { map[it] = ChangeKind.MODIFIED }
-                  s.conflicting.forEach { map[it] = ChangeKind.MODIFIED }
-                  s.missing.forEach { map[it] = ChangeKind.DELETED }
-                  s.removed.forEach { map[it] = ChangeKind.DELETED }
-                  map.map { FileChange(it.key, it.value) }
-              }
-
-              /** Diff de um arquivo: HEAD x pasta de trabalho. */
-              fun diffWorking(dir: File, path: String): String = open(dir).use { git ->
-                  val repo = git.repository
-                  val out = ByteArrayOutputStream()
-                  DiffFormatter(out).use { df ->
-                      df.setRepository(repo)
-                      df.pathFilter = PathFilter.create(path)
-                      val head = repo.resolve("HEAD^{tree}")
-                      val oldTree = if (head == null) {
-                          EmptyTreeIterator()
-                      } else {
-                          CanonicalTreeParser().also { p -> repo.newObjectReader().use { r -> p.reset(r, head) } }
-                      }
-                      df.format(df.scan(oldTree, FileTreeIterator(repo)))
-                  }
-                  out.toString("UTF-8").ifBlank { "(sem diferenças de texto)" }
-              }
-
-              fun commit(dir: File, files: List<FileChange>, message: String, name: String, email: String) {
-                  open(dir).use { git ->
-                      for (f in files) {
-                          if (f.kind == ChangeKind.DELETED) git.rm().addFilepattern(f.path).call()
-                          else git.add().addFilepattern(f.path).call()
-                      }
-                      val who = PersonIdent(name, email)
-                      git.commit().setMessage(message).setAuthor(who).setCommitter(who).call()
-                  }
-              }
-
-              fun log(dir: File, max: Int = 100): List<CommitInfo> = open(dir).use { git ->
-                  try {
-                      git.log().setMaxCount(max).call().map {
-                          CommitInfo(it.name, it.name.take(7), it.shortMessage, it.authorIdent.name, it.commitTime * 1000L)
-                      }
-                  } catch (e: NoHeadException) {
-                      emptyList()
-                  }
-              }
-
-              fun diffCommit(dir: File, id: String): String = open(dir).use { git ->
-                  val repo = git.repository
-                  val out = ByteArrayOutputStream()
-                  RevWalk(repo).use { rw ->
-                      val commit = rw.parseCommit(repo.resolve(id))
-                      val parent = commit.parents.firstOrNull()?.let { rw.parseCommit(it.id) }
-                      DiffFormatter(out).use { df ->
-                          df.setRepository(repo)
-                          df.format(df.scan(parent?.tree, commit.tree))
-                      }
-                  }
-                  out.toString("UTF-8").ifBlank { "(sem diferenças de texto)" }
-              }
-
-              fun branches(dir: File): List<BranchInfo> = open(dir).use { git ->
-                  val cur = git.repository.branch
-                  git.branchList().call().map {
-                      val n = it.name.removePrefix("refs/heads/")
-                      BranchInfo(n, n == cur)
-                  }
-              }
-
-              fun createBranch(dir: File, name: String) {
-                  open(dir).use { it.checkout().setCreateBranch(true).setName(name).call() }
-              }
-
-              fun checkout(dir: File, name: String) {
-                  open(dir).use { it.checkout().setName(name).call() }
-              }
-
-              fun merge(dir: File, branch: String): String = open(dir).use { git ->
-                  val ref = git.repository.findRef(branch) ?: error("Branch não encontrada: $branch")
-                  val r = git.merge().include(ref).call()
-                  val conflicts = r.conflicts?.keys?.joinToString("\n") ?: ""
-                  if (r.mergeStatus.isSuccessful) "Merge concluído: ${r.mergeStatus}"
-                  else "Merge não concluído: ${r.mergeStatus}" + if (conflicts.isNotEmpty()) "\nConflitos:\n$conflicts" else ""
-              }
-
-              fun fetch(dir: File, token: String): String = open(dir).use {
-                  it.fetch().setCredentialsProvider(creds(token)).call()
-                  "Fetch concluído"
-              }
-
-              fun pull(dir: File, token: String): String = open(dir).use {
-                  val r = it.pull().setCredentialsProvider(creds(token)).call()
-                  if (r.isSuccessful) "Pull concluído" else "Pull não concluído (possíveis conflitos)"
-              }
-
-              fun push(dir: File, token: String): String = open(dir).use {
-                  val results = it.push().setCredentialsProvider(creds(token)).call()
-                  val updates = results.flatMap { r -> r.remoteUpdates }
-                  val bad = updates.filter { u ->
-                      u.status != RemoteRefUpdate.Status.OK && u.status != RemoteRefUpdate.Status.UP_TO_DATE
-                  }
-                  when {
-                      bad.isNotEmpty() -> "Push falhou: " + bad.joinToString { u -> "${u.remoteName}: ${u.status} ${u.message ?: ""}" }
-                      updates.all { u -> u.status == RemoteRefUpdate.Status.UP_TO_DATE } -> "Nada para enviar"
-                      else -> "Push concluído"
-                  }
-              }
-          }
-          GITMOBILE_EOF
-          mkdir -p "app/src/main/java/app/gitmobile/ui"
-          cat > "app/src/main/java/app/gitmobile/ui/AppViewModel.kt" <<'GITMOBILE_EOF'
-          package app.gitmobile.ui
-
-          import android.app.Application
-          import androidx.compose.runtime.getValue
-          import androidx.compose.runtime.mutableStateOf
-          import androidx.compose.runtime.setValue
-          import androidx.lifecycle.AndroidViewModel
-          import androidx.lifecycle.viewModelScope
-          import app.gitmobile.data.BranchInfo
-          import app.gitmobile.data.CommitInfo
-          import app.gitmobile.data.FileChange
-          import app.gitmobile.data.GhRepo
-          import app.gitmobile.data.GitHubApi
-          import app.gitmobile.data.GitService
-          import app.gitmobile.data.TokenStore
-          import kotlinx.coroutines.Dispatchers
-          import kotlinx.coroutines.launch
-          import kotlinx.coroutines.withContext
-          import java.io.File
-
-          class AppViewModel(app: Application) : AndroidViewModel(app) {
-              private val store = TokenStore(app)
-              private val git = GitService()
-
-              var token by mutableStateOf(store.get())
-                  private set
-              var login by mutableStateOf<String?>(null)
-                  private set
-              var repos by mutableStateOf<List<GhRepo>>(emptyList())
-                  private set
-              var current by mutableStateOf<GhRepo?>(null)
-                  private set
-              var changes by mutableStateOf<List<FileChange>>(emptyList())
-                  private set
-              var selected by mutableStateOf<Set<String>>(emptySet())
-                  private set
-              var history by mutableStateOf<List<CommitInfo>>(emptyList())
-                  private set
-              var branches by mutableStateOf<List<BranchInfo>>(emptyList())
-                  private set
-              var diffTitle by mutableStateOf<String?>(null)
-                  private set
-              var diffTex
+      - name: Enviar o APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: GitMobile-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          
