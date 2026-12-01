@@ -180,11 +180,27 @@ jobs:
           B64
 
       - name: Compilar o APK (debug)
-        run: gradle assembleDebug --stacktrace
+        run: |
+          gradle assembleDebug --console=plain -q > build.log 2>&1 || {
+            echo "=== ERRO NO BUILD ==="
+            if grep -q '^e: ' build.log; then
+              grep -m 3 '^e: ' build.log
+            else
+              grep -m 1 -A 4 'What went wrong' build.log
+            fi
+            exit 1
+          }
 
       - name: Enviar o APK
         uses: actions/upload-artifact@v4
         with:
           name: GitMobile-debug-apk
           path: app/build/outputs/apk/debug/*.apk
+
+      - name: Enviar o log completo (só se falhar)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build.log
           
